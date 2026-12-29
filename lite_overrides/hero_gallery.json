@@ -1,0 +1,25 @@
+{
+  "source": "User-provided QQ/attachment images (2026-12-28), deduplicated",
+  "attachmentsTotal": 13,
+  "dedupedTotal": 12,
+  "dedupe": [
+    "23.png / 23.jpg are the same artwork; only 23.png (2598x1613) is used"
+  ],
+  "images": [
+    {"file": "01_starry_blue.webp", "source": "QQ_2026-12-28_17-54-34.png", "size": "2524x1388"},
+    {"file": "02_white_hair_closeup.webp", "source": "QQ_2026-12-28_17-52-45.png", "size": "2492x1440"},
+    {"file": "03_snow_lake_back.webp", "source": "QQ_2026-12-28_17-54-12.png", "size": "2496x1398"},
+    {"file": "04_reading_globe.webp", "source": "QQ_2026-12-28_17-51-42.png", "size": "2544x1418"},
+    {"file": "05_promenade.webp", "source": "美少女手拉手.png", "size": "2730x1536"},
+    {"file": "06_worship.webp", "source": "QQ_2026-12-28_17-50-42.png", "size": "1384x1660"},
+    {"file": "07_new_kv.webp", "source": "幻想之都的黑猫新kv.png", "size": "1920x1080"},
+    {"file": "08_new_year_2026.webp", "source": "20260205-120858.png", "size": "1920x1080"},
+    {"file": "09_license_celebration.webp", "source": "版号贺图_副本.png", "size": "1920x1080"},
+    {"file": "10_new_year_2023.webp", "source": "23.png (23.jpg duplicate ignored)", "size": "2598x1613"},
+    {"file": "11_new_year_2024.webp", "source": "24.webp", "size": "1920x1080"},
+    {"file": "12_new_year_2025.webp", "source": "25.webp", "size": "1920x1080"}
+  ],
+  "format": "lossless WebP (Pillow method=4), RGBA preserved where present",
+  "bytes": 26558046,
+  "notes": "Normalized copies supplied by the chat attachment store were used as the source; no further downscale/crop applied."
+}

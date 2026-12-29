@@ -1,0 +1,97 @@
+{
+  "name": "fantasy-cat-wiki-lite",
+  "version": "1.12.1",
+  "source": "03_Wiki/site @ 1.12.1 (no git changes/push)",
+  "builtAt": "2026-12-29T11:35:44+0800",
+  "dist": {
+    "dir": "docs",
+    "files": 2277,
+    "bytes": 279870812,
+    "MB": 279.87
+  },
+  "zip": {
+    "file": "release/wiki-site-1.12.1-lite.zip",
+    "files": 2277,
+    "bytes": 262519423,
+    "MB": 262.52,
+    "sha256": "0a440b40b8b41f2b23a817b1360077f7b16a64a0ffe9319ad05c47f1ad59b84e"
+  },
+  "limits": {
+    "maxBytes": 300000000,
+    "distWithin": true,
+    "zipWithin": true
+  },
+  "settings": {
+    "spineWebp": "lossless",
+    "spineModels": 144,
+    "spineWebpFiles": 152,
+    "voiceAac": "AAC-LC 192k, 24000 Hz, mono",
+    "voiceWav": 513,
+    "heroGallery": 12
+  },
+  "removed": [
+    "gacha/",
+    "gacha nav + home banner + mobile entry",
+    "external GitHub APK links (14 HTML + site2.js)",
+    "site2.js download/update injection",
+    "img/**/*.png masters",
+    "assets/spine/**/*.png masters",
+    "assets/voice/**/*.wav masters",
+    "unused SK_MiniAvatar_*_fx",
+    "legacy rank-core.js / rank-sim.js / data/rank_sim.js",
+    "unused gacha icons",
+    "home QQ QR assets + community slide",
+    "dead app-download CSS"
+  ],
+  "converted": {
+    "spine": "PNG -> lossless WebP; .atlas page names -> .webp",
+    "voice": "WAV -> AAC-LC m4a; data .wav -> .m4a",
+    "heroGallery": "12 provided artworks, deduped (23.png/23.jpg -> one), lossless WebP"
+  },
+  "heroGallery": {
+    "count": 12,
+    "mode": "random one per page load; birthday slide(s) + that one image carousel; no birthday = static random image",
+    "assets": [
+      "01_starry_blue.webp",
+      "02_white_hair_closeup.webp",
+      "03_snow_lake_back.webp",
+      "04_reading_globe.webp",
+      "05_promenade.webp",
+      "06_worship.webp",
+      "07_new_kv.webp",
+      "08_new_year_2026.webp",
+      "09_license_celebration.webp",
+      "10_new_year_2023.webp",
+      "11_new_year_2024.webp",
+      "12_new_year_2025.webp"
+    ]
+  },
+  "fixes": [
+    "home hero gallery: full image (contain) + blurred same-image backdrop, no crop/logo cut",
+    "character detail: 901-1399px header wrap (facts/role line static) and side action wrap; 901-1100px single-column stats"
+  ],
+  "notes": [
+    "Images: lossless WebP (pixel-identical to PNG masters); hero gallery also lossless WebP.",
+    "Audio: AAC-LC 192k request at 24 kHz mono -> ~97 kbps effective (encoder max at 24 kHz); source 24 kHz/16-bit WAV. FLAC lossless would add ~50 MB and push raw dist over 300 MB, so not used; AAC at this rate is the highest compatible effective quality.",
+    "Gacha removed entirely (directory, nav, home banner, mobile entry, search entry).",
+    "Home QQ QR removed; random gallery uses only the 12 supplied images.",
+    "Birthday hero retained; with a birthday the chosen random image joins the birthday slideshow; birthday slide still links to the character page.",
+    "All external links removed; only SVG namespace URL remains in source; runtime network audit 0 external requests.",
+    "QA 2026-12-29: fixed character-detail 901-1399px header/stat/side-action overlap and home hero cover-crop; full static + multi-resolution + 30-character + media regression passed. See reports/qa_20261229/README.md.",
+    "No APK included; no GitHub push; 03_Wiki/site untouched."
+  ],
+  "repo": {
+    "name": "R1haraYu/fantasy-cat-wiki-lite",
+    "pages": "https://r1harayu.github.io/fantasy-cat-wiki-lite/",
+    "siteDir": "docs"
+  },
+  "qa": {
+    "date": "2026-12-29",
+    "result": "PASS",
+    "summary": "1381 images/0 bad; 144 atlases/152 pages 0 missing; 368 local refs/0 missing; external/gacha/QQ/download 0; 513 m4a + 23 mp4 decode 0 bad; 30/30 visible characters; 160+ page/viewport loads 0 failures (robust QA server); hero random/birthday/multi/hover/mobile passed; see reports/qa_20261229/README.md",
+    "fixes": [
+      "character-detail 901-1399px header/stat/side-action overlap",
+      "home hero cover-crop of tall/logo artworks"
+    ]
+  }
+}

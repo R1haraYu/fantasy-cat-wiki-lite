@@ -1,0 +1,21 @@
+/* Lite homepage random gallery hero (replaces the community slide). */
+.v2-hero-art.is-gallery { background: #12231b; }
+.v2-hero-art.is-gallery::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -8%;
+  background: var(--hero-art) center center / cover no-repeat;
+  filter: blur(26px) brightness(.42) saturate(.9);
+  transform: scale(1.08);
+}
+.v2-hero-art.is-gallery::after {
+  background: linear-gradient(180deg, rgba(8,21,15,.06), rgba(8,21,15,.24));
+  z-index: 2;
+}
+.v2-hero-art.is-gallery .v2-hero-media { z-index: 1; }
+.v2-hero-art.is-gallery .v2-hero-media img {
+  object-fit: contain;
+  object-position: center center;
+}
+.v2-hero-art.is-gallery .v2-hero-caption[hidden] { display: none; }

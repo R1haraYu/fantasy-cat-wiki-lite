@@ -1,0 +1,6 @@
+release/*.zip
+_media_cache/
+__pycache__/
+*.pyc
+_edge_*/
+.DS_Store

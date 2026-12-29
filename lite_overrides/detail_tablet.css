@@ -1,0 +1,38 @@
+/* Lite: character-detail medium-width fixes.
+ * At 901-1399px the 3-column page kept the old absolute header facts and
+ * role line, causing name/facts/tags/role overlap; the three side action
+ * buttons also overflowed the sidebar. Below 1100px the two-column stat
+ * block was too narrow for 3-digit/5-digit values and overlapped.
+ * These rules keep the desktop layout at >=1400px unchanged.
+ */
+.side-actions { flex-wrap: wrap; gap: 4px; }
+.side-actions a,
+.side-actions button { padding: 7px 5px; font-size: 9.5px; }
+
+@media (min-width: 901px) and (max-width: 1399px) {
+  .hero { flex-wrap: wrap; gap: 10px; padding-bottom: 11px; }
+  .hero-main { flex: 1; min-width: 0; }
+  .header-facts { position: static; width: 100%; order: 4; margin: 6px 0 0; gap: 14px; }
+  .roleline {
+    position: static !important;
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    order: 5;
+    gap: 8px 12px;
+    margin-top: 7px;
+    padding-top: 7px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .stats { grid-template-columns: 1fr; padding: 11px 12px; }
+  .stats:after { display: none; }
+  .statcol { padding-right: 0; }
+  .statcol + .statcol {
+    padding-left: 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    margin-top: 8px;
+  }
+}
