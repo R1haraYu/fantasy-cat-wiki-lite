@@ -1,0 +1,3 @@
+# Wiki Lite
+
+Initializing repository.
