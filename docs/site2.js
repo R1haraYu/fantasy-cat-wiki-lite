@@ -3,13 +3,14 @@
   "use strict";
   document.body.classList.add("v2");
 
-  const WIKI_VERSION = "1.12.1";
+  const WIKI_VERSION = "1.12.2";
   const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const aliases = { "": "index.html", "/": "index.html" };
   const here = aliases[path] || path;
+  const isGuideDetail = /^guide-[a-z0-9-]+\.html$/i.test(here);
   document.querySelectorAll(".codex-nav a, .pv-nav a").forEach((a) => {
     const href = (a.getAttribute("href") || "").split("?")[0].toLowerCase();
-    if (href === here) {
+    if (href === here || (isGuideDetail && href === "guides.html")) {
       a.classList.add("on");
       a.setAttribute("aria-current", "page");
     }
@@ -53,7 +54,7 @@
       { href: "index.html", label: "首页", icon: "⌂" },
       { href: "characters.html", label: "角色", icon: "◈" },
       { href: "equipment.html", label: "装备", icon: "⚔" },
-      { href: "ranking.html", label: "排行", icon: "▥" },
+      { href: "guides.html", label: "攻略", icon: "▤" },
     ];
     const more = [
       { href: "events.html", label: "活动" },
@@ -67,7 +68,7 @@
       { href: "systems.html", label: "系统" },
       { href: "search.html", label: "搜索" },
     ];
-    const current = (href) => here === href;
+    const current = (href) => here === href || (isGuideDetail && href === "guides.html");
     const moreActive = more.some((x) => current(x.href));
     const nav = document.createElement("nav");
     nav.className = "mobile-nav";

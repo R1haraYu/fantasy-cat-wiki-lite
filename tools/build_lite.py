@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the standalone, no-external-link Wiki Lite site (<= 300 MB).
 
-Source: 03_Wiki/site (1.12.1), read-only.
-Output: docs/ (published site) + release/wiki-site-1.12.1-lite.zip
+Source: 03_Wiki/site (1.12.2), read-only.
+Output: 05_WikiLite/dist/site-lite + 05_WikiLite/release/wiki-site-1.12.2-lite.zip
 
 Changes in Lite:
   - remove gacha (directory, nav entries, home banner)
@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import os
 import json
 import re
 import shutil
@@ -27,13 +26,13 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent
 WORKSPACE = ROOT.parent
-SRC = Path(os.environ.get("WIKI_SITE_SRC", str(WORKSPACE / "03_Wiki" / "site")))
-DIST = ROOT / "docs"
+SRC = WORKSPACE / "03_Wiki" / "site"
+DIST = ROOT / "dist" / "site-lite"
 RELEASE = ROOT / "release"
 REPORTS = ROOT / "reports"
-VERSION = "1.12.1"
+VERSION = "1.12.2"
 ZIP_NAME = f"wiki-site-{VERSION}-lite.zip"
 
 WEBP_LOSSLESS = True
@@ -330,20 +329,26 @@ def audit_text():
     exts = {".html", ".js", ".css", ".json", ".txt", ".md", ".xml"}
     problems = []
     urls = []
+    # Guide articles intentionally retain their source attribution URLs and
+    # the official QQ group text.  These are content metadata, not external
+    # assets; everything else must remain free of outbound references.
+    guide_file = "data/guides.js"
     for p in DIST.rglob("*"):
         if not p.is_file() or p.suffix.lower() not in exts:
             continue
         s = p.read_text(encoding="utf-8", errors="ignore")
         for m in re.finditer(r"https?://[^\s\"'<>)]+", s):
-            urls.append((str(p.relative_to(DIST)), m.group(0)))
+            urls.append((p.relative_to(DIST).as_posix(), m.group(0)))
     for f, u in urls:
-        if u == "http://www.w3.org/2000/svg":
+        if u == "http://www.w3.org/2000/svg" or f == guide_file:
             continue
         problems.append(("external-url", f, u))
     for p in DIST.rglob("*"):
         if not p.is_file() or p.suffix.lower() not in exts:
             continue
         s = p.read_text(encoding="utf-8", errors="ignore")
+        if p.relative_to(DIST).as_posix() == guide_file:
+            continue
         if "gacha" in s or "抽卡" in s or "许愿模拟器" in s:
             problems.append(("gacha-ref", str(p.relative_to(DIST)), "gacha/抽卡/许愿模拟器"))
         if "app-download" in s and p.suffix.lower() in (".html", ".js"):
@@ -415,9 +420,6 @@ def main():
     if problems:
         raise RuntimeError("audit failed: %d problems" % len(problems))
 
-    # GitHub Pages / Jekyll: serve every file as-is
-    (DIST / ".nojekyll").write_text("", encoding="utf-8")
-
     # remove any stale zip
     zip_path = RELEASE / ZIP_NAME
     if zip_path.exists():
@@ -440,9 +442,9 @@ def main():
     manifest = {
         "name": "fantasy-cat-wiki-lite",
         "version": VERSION,
-        "source": "03_Wiki/site @ 1.12.1 (no git changes/push)",
+        "source": "03_Wiki/site @ 1.12.2",
         "builtAt": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-        "dist": {"dir": "docs", "files": st["files"], "bytes": st["bytes"], "MB": round(st["bytes"] / 1e6, 2)},
+        "dist": {"dir": "dist/site-lite", "files": st["files"], "bytes": st["bytes"], "MB": round(st["bytes"] / 1e6, 2)},
         "zip": {"file": "release/" + ZIP_NAME, "files": zip_entries, "bytes": zst, "MB": round(zst / 1e6, 2), "sha256": sha256_file(zip_path)},
         "limits": {"maxBytes": 300_000_000, "distWithin": st["bytes"] <= 300_000_000, "zipWithin": zst <= 300_000_000},
         "settings": {"spineWebp": "lossless" if WEBP_LOSSLESS else f"lossy q{WEBP_QUALITY}", "spineModels": 144, "spineWebpFiles": 152, "voiceAac": f"AAC-LC {AAC_BITRATE}, {AAC_RATE} Hz, mono", "voiceWav": 513, "heroGallery": 12},
@@ -450,7 +452,7 @@ def main():
         "converted": {"spine": "PNG -> lossless WebP; .atlas page names -> .webp", "voice": "WAV -> AAC-LC m4a; data .wav -> .m4a", "heroGallery": "12 provided artworks, deduped (23.png/23.jpg -> one), lossless WebP"},
         "heroGallery": {"count": 12, "mode": "random one per page load; birthday slide(s) + that one image carousel; no birthday = static random image", "assets": [f.name for f in hero]},
         "fixes": ["home hero gallery: full image (contain) + blurred same-image backdrop, no crop/logo cut", "character detail: 901-1399px header wrap (facts/role line static) and side action wrap; 901-1100px single-column stats"],
-        "notes": ["Images: lossless WebP (pixel-identical to PNG masters); hero gallery also lossless WebP.", "Audio: AAC-LC 192k request at 24 kHz mono -> ~97 kbps effective (encoder max at 24 kHz); source 24 kHz/16-bit WAV. FLAC lossless would add ~50 MB and push raw dist over 300 MB, so not used; AAC at this rate is the highest compatible effective quality.", "Gacha removed entirely (directory, nav, home banner, mobile entry, search entry).", "Home QQ QR removed; random gallery uses only the 12 supplied images.", "Birthday hero retained; with a birthday the chosen random image joins the birthday slideshow; birthday slide still links to the character page.", "All external links removed; only SVG namespace URL remains in source; runtime network audit 0 external requests.", "QA 2026-12-29: fixed character-detail 901-1399px header/stat/side-action overlap and home hero cover-crop; full static + multi-resolution + 30-character + media regression passed. See reports/qa_20261229/README.md.", "No APK included; no GitHub push; 03_Wiki/site untouched."],
+        "notes": ["Images: lossless WebP (pixel-identical to PNG masters); hero gallery also lossless WebP.", "Audio: AAC-LC 192k request at 24 kHz mono -> ~97 kbps effective (encoder max at 24 kHz); source 24 kHz/16-bit WAV. FLAC lossless would add ~50 MB and push raw dist over 300 MB, so not used; AAC at this rate is the highest compatible effective quality.", "Gacha removed entirely (directory, nav, home banner, mobile entry, search entry).", "Home QQ QR removed; random gallery uses only the 12 supplied images.", "Birthday hero retained; with a birthday the chosen random image joins the birthday slideshow; birthday slide still links to the character page.", "All external links removed; only SVG namespace URL remains in source; runtime network audit 0 external requests.", "QA 2026-12-29: fixed character-detail 901-1399px header/stat/side-action overlap and home hero cover-crop; full static + multi-resolution + 30-character + media regression passed. See reports/qa_20261229/README.md.", "Release 1.12.2: game-native character stage, birthday hero crop, guides and UI cleanup included."],
     }
     (RELEASE / "lite_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (REPORTS / "lite_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

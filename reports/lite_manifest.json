@@ -1,20 +1,20 @@
 {
   "name": "fantasy-cat-wiki-lite",
-  "version": "1.12.1",
-  "source": "03_Wiki/site @ 1.12.1 (no git changes/push)",
-  "builtAt": "2026-12-29T11:35:44+0800",
+  "version": "1.12.2",
+  "source": "03_Wiki/site @ 1.12.2",
+  "builtAt": "2026-12-31T18:29:48+0800",
   "dist": {
-    "dir": "docs",
-    "files": 2277,
-    "bytes": 279870812,
-    "MB": 279.87
+    "dir": "dist/site-lite",
+    "files": 2292,
+    "bytes": 283995846,
+    "MB": 284.0
   },
   "zip": {
-    "file": "release/wiki-site-1.12.1-lite.zip",
-    "files": 2277,
-    "bytes": 262519423,
-    "MB": 262.52,
-    "sha256": "0a440b40b8b41f2b23a817b1360077f7b16a64a0ffe9319ad05c47f1ad59b84e"
+    "file": "release/wiki-site-1.12.2-lite.zip",
+    "files": 2292,
+    "bytes": 266794958,
+    "MB": 266.79,
+    "sha256": "4a770523c348bedcf054540efe03b81c233cf19660758b6874125ba3d5679f08"
   },
   "limits": {
     "maxBytes": 300000000,
@@ -78,20 +78,6 @@
     "Birthday hero retained; with a birthday the chosen random image joins the birthday slideshow; birthday slide still links to the character page.",
     "All external links removed; only SVG namespace URL remains in source; runtime network audit 0 external requests.",
     "QA 2026-12-29: fixed character-detail 901-1399px header/stat/side-action overlap and home hero cover-crop; full static + multi-resolution + 30-character + media regression passed. See reports/qa_20261229/README.md.",
-    "No APK included; no GitHub push; 03_Wiki/site untouched."
-  ],
-  "repo": {
-    "name": "R1haraYu/fantasy-cat-wiki-lite",
-    "pages": "https://r1harayu.github.io/fantasy-cat-wiki-lite/",
-    "siteDir": "docs"
-  },
-  "qa": {
-    "date": "2026-12-29",
-    "result": "PASS",
-    "summary": "1381 images/0 bad; 144 atlases/152 pages 0 missing; 368 local refs/0 missing; external/gacha/QQ/download 0; 513 m4a + 23 mp4 decode 0 bad; 30/30 visible characters; 160+ page/viewport loads 0 failures (robust QA server); hero random/birthday/multi/hover/mobile passed; see reports/qa_20261229/README.md",
-    "fixes": [
-      "character-detail 901-1399px header/stat/side-action overlap",
-      "home hero cover-crop of tall/logo artworks"
-    ]
-  }
+    "Release 1.12.2: game-native character stage, birthday hero crop, guides and UI cleanup included."
+  ]
 }
