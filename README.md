@@ -14,7 +14,7 @@
 |---|---|---|
 | 站点目录 `docs/` | **284.00 MB**（283,995,846 B，2293 文件） | 直接可打开/部署；GitHub Pages 发布目录 |
 | 离线包 zip | **266.79 MB**（266,794,958 B，2292 文件） | Release 资产；解压即站点根目录 |
-| zip SHA-256 | `4a770523c348bedcf054540efe03b81c233cf19660758b6874125ba3d5679f08` | 见 `release/lite_manifest.json` |
+| zip SHA-256 | `ea86b533a7b3dfc928cb248b80dffe708e2f60e0daabf69a7b219f14d6ba55e4` | 见 `release/lite_manifest.json` |
 | 上限 | 300,000,000 B | docs / zip 均 < 300MB |
 
 > 262MB zip 超过 GitHub 普通文件 100MB 限制，故作为 **Release 资产** 上传，不提交到 git；仓库本身约为 343MB（站点 + 源码/QA）。
