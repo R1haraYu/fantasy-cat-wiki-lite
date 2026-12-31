@@ -52,7 +52,7 @@ if DIST.is_dir() and ZIP.is_file() and MAN.is_file():
     check(not list((DIST / "assets/spine").rglob("*.png")), "spine PNG left")
     check(len(list((DIST / "assets/voice").glob("*.m4a"))) == 513, "voice m4a count != 513")
     check(len(list((DIST / "assets/spine").rglob("*.webp"))) == 152, "spine webp count != 152")
-    check(len(list((DIST / "img").rglob("*.webp"))) == 1228, "img webp count != 1228")
+    check(len(list((DIST / "img").rglob("*.webp"))) == 1238, "img webp count != 1238")
     check(len(list((DIST / "img" / "hero").glob("*.webp"))) == 12, "hero gallery count != 12")
     check(not (DIST / "img/brand/qq_group.webp").exists() and not (DIST / "img/brand/qq_group-800.webp").exists(), "QQ QR assets remain")
     hero_js = (DIST / "birthday_hero.js").read_text(encoding="utf-8")
